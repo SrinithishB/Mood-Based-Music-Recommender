@@ -1,0 +1,6 @@
+Flask==3.1.2
+flask-cors==6.0.1
+spotipy==2.25.1
+boto3==1.40.44
+python-dotenv==1.1.1
+requests==2.32.5

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Music Recommender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎵 Emotion Music Recommender</h1>
+            <p>Upload your photo or use camera to get personalized song recommendations</p>
+        </div>
+
+        <div class="main-card">
+            <div class="error" id="errorMsg"></div>
+
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon">📸</div>
+                    <h3>Click or Drag to Upload Photo</h3>
+                    <p>Upload a clear photo of your face</p>
+                    <p style="font-size: 0.9rem; color: #888; margin-top: 10px;">
+                        Max size: 5MB | Formats: JPG, PNG
+                    </p>
+                </div>
+                <input type="file" id="fileInput" accept="image/*">
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <p style="color: #666; margin-bottom: 10px; font-weight: 600;">OR</p>
+                    <button class="btn-camera" id="cameraBtn">
+                        📷 Use Camera
+                    </button>
+                </div>
+            </div>
+
+            <div class="camera-section" id="cameraSection">
+                <h3 style="text-align: center; color: #667eea; margin-bottom: 20px;">📷 Camera</h3>
+                <video id="cameraVideo" autoplay playsinline></video>
+                <div class="camera-controls">
+                    <button class="btn btn-primary" id="captureBtn" style="width: auto;">
+                        📸 Capture Photo
+                    </button>
+                    <button class="btn-secondary" id="closeCameraBtn">
+                        ❌ Close Camera
+                    </button>
+                </div>
+                <canvas id="captureCanvas"></canvas>
+            </div>
+
+            <div class="preview-section" id="previewSection">
+                <h3 style="color: #667eea; margin-bottom: 15px;">Preview</h3>
+                <img id="previewImage" alt="Preview">
+            </div>
+
+            <div class="controls">
+                <div class="control-group">
+                    <label for="languageSelect">🌍 Language</label>
+                    <select id="languageSelect">
+                        <option value="">All Languages</option>
+                        <option value="english">English</option>
+                        <option value="hindi">Hindi</option>
+                        <option value="punjabi">Punjabi</option>
+                        <option value="tamil">Tamil</option>
+                        <option value="telugu">Telugu</option>
+                        <option value="spanish">Spanish</option>
+                        <option value="korean">Korean (K-Pop)</option>
+                        <option value="japanese">Japanese (J-Pop)</option>
+                        <option value="french">French</option>
+                        <option value="german">German</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="limitInput">🎵 Number of Songs</label>
+                    <input type="number" id="limitInput" value="10" min="1" max="50">
+                </div>
+            </div>
+
+            <button class="btn btn-primary" id="analyzeBtn" disabled>
+                Analyze & Get Recommendations
+            </button>
+
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Analyzing your emotion and finding perfect songs...</p>
+            </div>
+
+            <div class="results" id="results">
+                <div class="emotion-card">
+                    <h2 id="emotionText">😊 HAPPY</h2>
+                    <p id="moodText">Mood: Happy</p>
+                    <div class="emotion-details" id="emotionDetails"></div>
+                </div>
+
+                <div class="now-playing" id="nowPlaying">
+                    <h3>🎵 Now Playing</h3>
+                    <div class="player-container">
+                        <p id="currentTrackName" style="margin-bottom: 10px; font-size: 1.1rem;">Select a song to play</p>
+                        <audio id="audioPlayer" class="audio-player" controls style="display:none;"></audio>
+                        <div id="youtubePlayer"></div>
+                    </div>
+                </div>
+
+                <h2 style="margin-bottom: 20px; color: #333;">
+                    🎵 Recommended Songs
+                </h2>
+                <div class="tracks-grid" id="tracksGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="./index.js"></script>
+</body>
+</html>
